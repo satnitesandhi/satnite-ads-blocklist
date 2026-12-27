@@ -1,6 +1,6 @@
 # SatNite Ads Blocklist
 
-Single-file **compressed, deduplicated, low-RAM** DNS blocklist (`satnite-ads-blocklist.txt`) built automatically every day via **GitHub Actions** from 12 trusted AdGuard Home upstream sources.
+Single-file **compressed, deduplicated, low-RAM** DNS blocklist (`satnite-ads-blocklist.txt`) built automatically every day via **GitHub Actions** from 13 trusted AdGuard Home upstream sources.
 
 ## Subscribe in AdGuard Home
 
@@ -10,14 +10,10 @@ Add this URL in **AdGuard Home → Filters → DNS blocklists → Add blocklist*
   ```text
   https://raw.githubusercontent.com/satnitesandhi/satnite-ads-blocklist/main/satnite-ads-blocklist.txt
   ```
-- **jsDelivr CDN:**
-  ```text
-  https://cdn.jsdelivr.net/gh/satnitesandhi/satnite-ads-blocklist@main/satnite-ads-blocklist.txt
-  ```
 
 ## How It Works
 
-1. Fetches all 12 upstream lists defined in `sources.txt`:
+1. Fetches all 13 upstream lists defined in `sources.txt`:
    - AdGuard DNS filter
    - AWAvenue Ads Rule
    - Dandelion Sprout's Anti Push Notifications
@@ -28,7 +24,8 @@ Add this URL in **AdGuard Home → Filters → DNS blocklists → Add blocklist*
    - HaGeZi's The World's Most Abused TLDs
    - The Big List of Hacked Malware Web Sites
    - HaGeZi's OPPO & Realme Tracker Blocklist
-   - HaGeZi's Threat Intelligence Feeds - Mini
+   - HaGeZi's Threat Intelligence Feeds (Full)
+   - HaGeZi's Gambling Blocklist
    - HaGeZi's Pro Blocklist
 2. Removes exact duplicates across all lists.
 3. Performs **safe parent-domain collapse** — removes `||sub.example.com^` only when `||example.com^` is already blocked.
