@@ -1,8 +1,8 @@
 [Adblock Plus 2.0]
 ! Title: SatNite Ads Blocklist — Compressed, Low-RAM, Auto-Updated
 ! Description: Daily merged, deduplicated, and parent-domain-collapsed AdGuard Home blocklist from trusted upstream sources with minimal RAM footprint.
-! Version: 2026.12.27.1028
-! Last modified: 2026-12-27 10:28 UTC
+! Version: 2026.12.27.1042
+! Last modified: 2026-12-27 10:42 UTC
 ! Expires: 1 day
 ! Syntax: AdGuard Home / AdBlock
 ! Homepage: https://github.com/satnitesandhi/satnite-ads-blocklist
