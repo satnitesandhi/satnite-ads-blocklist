@@ -1,44 +1,41 @@
 # SatNite Ads Blocklist
 
-Daftar blokir DNS **ultra-ringan** (`410` domain akar & subdomain khusus iklan, `< 9 KB`) berformat **AdGuard Home / AdBlock (`||domain^`)**, dirancang khusus untuk perangkat hemat memori (ARM64 STB / router low-RAM) dengan prinsip **efektivitas maksimum & nol gangguan aplikasi penting**.
+Single-file **compressed, deduplicated, low-RAM** DNS blocklist (`satnite-ads-blocklist.txt`) built automatically every day via **GitHub Actions** from 12 trusted AdGuard Home upstream sources.
 
-## Link Subscribe AdGuard Home
+## Subscribe in AdGuard Home
 
-Salin salah satu URL berikut ke **AdGuard Home → Filters → DNS blocklists → Add blocklist**:
+Add this URL in **AdGuard Home → Filters → DNS blocklists → Add blocklist**:
 
 - **GitHub Raw:**
   ```text
   https://raw.githubusercontent.com/satnitesandhi/satnite-ads-blocklist/main/satnite-ads-blocklist.txt
   ```
-- **jsDelivr CDN (lebih cepat & stabil):**
+- **jsDelivr CDN:**
   ```text
   https://cdn.jsdelivr.net/gh/satnitesandhi/satnite-ads-blocklist@main/satnite-ads-blocklist.txt
   ```
 
-## Mengapa Ultra-Ringan tapi Tetap Efektif?
+## How It Works
 
-Pada sintaks AdGuard Home (`||domain.tld^`), **1 baris domain akar otomatis memblokir seluruh subdomain iklan di bawahnya** (contoh: `||doubleclick.net^` mencakup ratusan subdomain `ad.*`, `stats.*`, `googleads.g.*` sekaligus).
-Hasilnya, `410` aturan terkurasi ini hanya memakan **< 9 KB** di disk dan **~1–2 MiB RAM** di AdGuard Home, namun menyasar tulang punggung jaringan iklan global, mobile SDK, pop-under/redirect, hingga portal Indonesia.
+1. Fetches all 12 upstream lists defined in `sources.txt`:
+   - AdGuard DNS filter
+   - AWAvenue Ads Rule
+   - Dandelion Sprout's Anti Push Notifications
+   - HaGeZi's Allowlist Referral
+   - IDN: ABPindo
+   - Phishing URL Blocklist (PhishTank and OpenPhish)
+   - HaGeZi's DNS Rebind Protection
+   - HaGeZi's The World's Most Abused TLDs
+   - The Big List of Hacked Malware Web Sites
+   - HaGeZi's OPPO & Realme Tracker Blocklist
+   - HaGeZi's Threat Intelligence Feeds - Mini
+   - HaGeZi's Pro Blocklist
+2. Removes exact duplicates across all lists.
+3. Performs **safe parent-domain collapse** — removes `||sub.example.com^` only when `||example.com^` is already blocked.
+4. Applies `exemptions.txt` (keeps TikTok domains allowed for in-app watch-coin events).
+5. Preserves upstream `@@` allowlist rules and valid special/regex AdGuard Home rules.
+6. Validates every emitted pure `||domain^` rule strictly before writing `satnite-ads-blocklist.txt`.
 
-## Cakupan 6 Kategori (`satnite-ads-blocklist.txt`)
+## Automation
 
-1. **Global Search, Display & Programmatic Ad Networks (`131` rules)** — Google Ads (`doubleclick.net`, `googlesyndication.com`, `admob.com`, dll.), subdomain khusus iklan media sosial, serta bursa SSP/DSP/RTB utama (`criteo`, `taboola`, `outbrain`, `mgid`, `pubmatic`, `openx`, `adnxs`, `adsrvr`, dll.).
-2. **Mobile In-App Ad SDKs (`56` rules)** — SDK iklan in-app murni (`applovin`, `unityads`, `ironsrc`, `vungle`, `inmobi`, `mintegral`, `pangle`, `startapp`, `chartboost`, dll.).
-3. **Aggressive Pop-Under, Redirect, Malvertising, Adult & Gambling Ad Networks (`95` rules)** — `popads`, `popcash`, `propellerads`, `monetag`, `adsterra`, `hilltopads`, `clickadu`, `adcash`, `exoclick`, `juicyads`, `trafficjunky`, `trafficstars`, `twinrdsrv`, dll.
-4. **Indonesia & Southeast Asia Ad Networks (`37` rules)** — `jixie`, `dable`, `innity`, `geniee`, `anymind360`, serta subdomain khusus iklan (`ads.*`) pada portal berita besar Indonesia tanpa mengganggu konten utama.
-5. **Smartphone Vendor Dedicated Ad Subdomains (`45` rules)** — subdomain khusus iklan Xiaomi/Poco, Huawei, Samsung, OPPO/Realme, dan Vivo tanpa menyentuh OTA, Cloud, Account, maupun Push.
-6. **Pure Ad-Tracking & Audience Data Brokers (`46` rules)** — pelacak iklan & data broker murni (`scorecardresearch`, `quantserve`, `hotjar`, `clarity.ms`, `demdex`, `bluekai`, `krxd`, dll.).
-
-## Jaminan Anti-Rusak (*Explicitly Protected*)
-
-Daftar ini **secara sengaja tidak memblokir**:
-- **Perbankan, Fintech, & Payment Gateway** (BCA, Mandiri, BRI, BNI, BSI, CIMB, GoPay, OVO, DANA, ShopeePay, QRIS, Midtrans, Xendit)
-- **Media Sosial & CDN Resmi** (`facebook.com`, `fbcdn.net`, `cdninstagram.com`, `tiktokcdn.com`, `googlevideo.com`, `ytimg.com`, `twimg.com`, `whatsapp.net`, `telegram.org`)
-- **Provider & Telco Resmi** (MyTelkomsel, myXL, MyIM3, bima+, MyRepublic, Oxygen)
-- **In-App Banner/CRM Resmi, Push, Deep-Link & CAPTCHA** (`clevertap`, `moengage`, `braze`, `onesignal`, `pushwoosh`, `branch.io`/`app.link`, `onelink.me`/`appsflyer`, `adjust`/`adj.st`, `firebase`, `recaptcha`, `hcaptcha`, `cloudflare`)
-- **Layanan Inti Vendor Smartphone & Google** (OTA update, login akun, cloud, Find Device, Play Services, `gstatic.com`, `googleapis.com`)
-
-## Catatan
-
-- Semua aturan telah divalidasi otomatis (bebas duplikat, bebas subdomain redundan, sintaks AdBlock ketat).
-- Blokir level DNS tidak dapat menyembunyikan iklan *first-party* (yang disajikan dari domain yang sama dengan situs utama); untuk iklan kosmetik/in-page di browser, padukan dengan adblocker browser.
+GitHub Actions (copy `workflow-template/update.yml` to `.github/workflows/update.yml` once on GitHub) rebuilds and commits `satnite-ads-blocklist.txt` daily at `03:00 WIB` (`20:00 UTC`) with zero CPU/RAM load on your AdGuard Home host. You can also trigger it manually via `workflow_dispatch`.

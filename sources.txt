@@ -1,0 +1,13 @@
+# Upstream blocklists merged & compressed daily into satnite-ads-blocklist.txt
+https://adguardteam.github.io/HostlistsRegistry/assets/filter_1.txt
+https://adguardteam.github.io/HostlistsRegistry/assets/filter_53.txt
+https://adguardteam.github.io/HostlistsRegistry/assets/filter_39.txt
+https://adguardteam.github.io/HostlistsRegistry/assets/filter_45.txt
+https://adguardteam.github.io/HostlistsRegistry/assets/filter_22.txt
+https://adguardteam.github.io/HostlistsRegistry/assets/filter_30.txt
+https://adguardteam.github.io/HostlistsRegistry/assets/filter_71.txt
+https://adguardteam.github.io/HostlistsRegistry/assets/filter_56.txt
+https://adguardteam.github.io/HostlistsRegistry/assets/filter_9.txt
+https://adguardteam.github.io/HostlistsRegistry/assets/filter_66.txt
+https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/adblock/tif.mini.txt
+https://adguardteam.github.io/HostlistsRegistry/assets/filter_48.txt

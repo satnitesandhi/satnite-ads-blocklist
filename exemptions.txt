@@ -1,0 +1,11 @@
+# Root domains exempted from pure block rules (exact match & subdomains).
+# Kept allowed for TikTok in-app watch-coin events.
+tiktok.com
+tiktokcdn.com
+tiktokv.com
+byteoversea.com
+ibytedtos.com
+ibyteimg.com
+muscdn.com
+sgsnssdk.com
+pstatp.com
