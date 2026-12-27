@@ -1,6 +1,6 @@
 # SatNite Ads Blocklist
 
-Single-file **compressed, deduplicated, low-RAM** DNS blocklist (`satnite-ads-blocklist.txt`) built automatically every day via **GitHub Actions** from 13 trusted AdGuard Home upstream sources.
+Single-file **compressed, deduplicated, low-RAM** DNS blocklist (`satnite-ads-blocklist.txt`) built automatically every day via **GitHub Actions** from 13 trusted AdGuard Home upstream sources (for private use).
 
 ## Subscribe in AdGuard Home
 
