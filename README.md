@@ -35,4 +35,4 @@ Add this URL in **AdGuard Home → Filters → DNS blocklists → Add blocklist*
 
 ## Automation
 
-GitHub Actions (copy `workflow-template/update.yml` to `.github/workflows/update.yml` once on GitHub) rebuilds and commits `satnite-ads-blocklist.txt` daily at `03:00 WIB` (`20:00 UTC`) with zero CPU/RAM load on your AdGuard Home host. You can also trigger it manually via `workflow_dispatch`.
+GitHub Actions (`.github/workflows/update.yml`, template in `workflow-template/update.yml`) rebuilds and commits `satnite-ads-blocklist.txt` daily at `02:00 WIB` (`19:00 UTC`) with zero CPU/RAM load on your AdGuard Home host. You can also trigger it manually via `workflow_dispatch`.
