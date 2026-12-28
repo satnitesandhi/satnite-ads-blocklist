@@ -2,8 +2,9 @@ name: Update SatNite Ads Blocklist
 
 on:
   schedule:
-    # Runs daily at 03:00 WIB (20:00 UTC)
-    - cron: "0 20 * * *"
+        # Runs daily at 02:00 WIB (19:00 UTC)
+          - cron: "0 19 * * *"
+
   workflow_dispatch:
 
 permissions:
